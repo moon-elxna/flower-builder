@@ -1,5 +1,6 @@
 //---main---
-const parts = ["stem", "decor","flower"]
+const parts = ["stem", "decor","flower"];
+const url_base = "moon-elxna.github.io/flower-builder/";
 const counters = {
     stem: { current: 1, max: 5},
     decor: { current: 1, max: 4},
@@ -49,7 +50,7 @@ function write_local_storage(){
 }
 
 function share_url(){
-    let url = "https://moon-elxna.github.io/build-ur-flower/?flower="
+    let url = url_base + "?flower="
         + counters.flower.current +"&stem=" + counters.stem.current + "&decor=" 
         + counters.decor.current; //add parameters to link, "?parameter=value&parameter=value ..."
     navigator.clipboard.writeText(url); //write string to clipboard
@@ -64,11 +65,9 @@ function download_img(){
     ctx.fillStyle = "#fffafb"; //add solid bg
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-    const img_name = document.getElementById("name"); //get img from html
-    ctx.drawImage(img_name, 0, 0); // draw img in postion 0,0 (top-left),btw order like in code
     for(let i = 0; i < parts.length; i++){
-        const img = document.getElementById(parts[i]);
-        ctx.drawImage(img, 0, 0);
+        const img = document.getElementById(parts[i]); //get img from html
+        ctx.drawImage(img, 0, 0); // draw img in postion 0,0 (top-left),btw order like in code
     }
     
     const link = document.createElement("a"); //create dwn link
