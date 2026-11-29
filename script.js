@@ -52,8 +52,8 @@ function share_url(){
     let url = "https://moon-elxna.github.io/build-ur-flower/?flower="
         + counters.flower.current +"&stem=" + counters.stem.current + "&decor=" 
         + counters.decor.current; //add parameters to link, "?parameter=value&parameter=value ..."
-    navigator.clipboard.writeText("Check out my flower creation and build yours next!\n" + url); //write string to clipboard
-    alert("Link to your flower was copied to your clipboard!");
+    navigator.clipboard.writeText(url); //write string to clipboard
+    alert("Link was copied to clipboard!");
 }
 
 function download_img(){
@@ -73,7 +73,7 @@ function download_img(){
     
     const link = document.createElement("a"); //create dwn link
     link.href = canvas.toDataURL("image/png"); // canvas to png w toDataURL() 
-    link.download = "ur_flower.png" //filename
+    link.download = "flower.png" //filename
     link.click(); //start dwn
 }
 
